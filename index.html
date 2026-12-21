@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Benim Kişisel Sitem by ışık can</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #0f1020;
+    color: white;
+    font-family: Arial, sans-serif;
+    text-align: center;
+}
+
+header {
+    padding: 22px;
+    background: #191a30;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 12px;
+}
+
+.hero {
+    padding: 90px 20px;
+    background: linear-gradient(135deg, #25154b, #101020);
+}
+
+h1 {
+    font-size: 42px;
+}
+
+h1 span {
+    color: #a879ff;
+}
+
+button {
+    background: #8b5cf6;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 15px 28px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #a879ff;
+    transform: scale(1.05);
+}
+
+section {
+    padding: 50px 20px;
+}
+
+.cards {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.card {
+    background: #202139;
+    padding: 25px;
+    border-radius: 15px;
+    width: 230px;
+}
+
+footer {
+    background: #191a30;
+    padding: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <nav>
+        <a href="#anasayfa">Ana Sayfa</a>
+        <a href="#hakkimda">Hakkımda</a>
+        <a href="#projeler">Projelerim</a>
+    </nav>
+</header>
+
+<div class="hero" id="anasayfa">
+    <h1>Merhaba, Ben ışık <span>Geleceğin Yazılımcısı!</span> 👋</h1>
+    <p>Kendi web siteme hoş geldin.</p>
+    <button onclick="selamVer()">Bana Merhaba De 🚀</button>
+</div>
+
+<section id="hakkimda">
+    <h2>👤 Hakkımda</h2>
+    <p>💻 Yazılım geliştirmeye ve teknolojiye ilgi duyuyorum.
+
+Python ve web geliştirme alanlarında kendimi geliştiriyorum. Amacım yaratıcı fikirlerimi gerçek projelere dönüştürmek ve her geçen gün yeni beceriler kazanmak.</p>
+</section>
+
+<section id="projeler">
+    <h2>💻 Projelerim</h2>
+
+    <div class="cards">
+        <div class="card">
+            <h3>🐍 Python</h3>
+            <p>Python öğreniyorum.</p>
+        </div>
+
+        <div class="card">
+            <h3>🌐 Web Tasarım</h3>
+            <p>Kendi web sitelerimi yapıyorum.</p>
+        </div>
+
+        <div class="card">
+            <h3>🎮 Oyunlar</h3>
+            <p>Gelecekte oyunlar geliştirmek istiyorum.</p>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 Benim Kişisel Sitem</p>
+</footer>
+
+<script>
+function selamVer() {
+    alert("Merhaba! Web siteme hoş geldin! ben ışık can ve site geliştiriyorum! 😎");
+}
+</script>
+
+</body>
+</html>
