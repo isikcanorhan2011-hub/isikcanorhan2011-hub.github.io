@@ -3,137 +3,299 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Benim Kişisel Sitem by ışık can</title>
+<title>Işık | Kişisel Web Sitem</title>
 
 <style>
 * {
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     margin: 0;
-    background: #0f1020;
-    color: white;
     font-family: Arial, sans-serif;
+    background: #0d0b19;
+    color: white;
     text-align: center;
+    transition: background 0.3s, color 0.3s;
+}
+
+body.light {
+    background: #f2efff;
+    color: #201536;
+}
+
+/* Hareketli arka plan */
+.stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+    background-image:
+      radial-gradient(white 1px, transparent 1px),
+      radial-gradient(#a879ff 1px, transparent 1px);
+    background-size: 80px 80px, 130px 130px;
+    opacity: 0.25;
+    animation: starsMove 25s linear infinite;
+}
+
+@keyframes starsMove {
+    from { background-position: 0 0, 0 0; }
+    to { background-position: 80px 160px, 130px 260px; }
 }
 
 header {
+    background: rgba(35, 22, 64, 0.9);
     padding: 22px;
-    background: #191a30;
+}
+
+nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
 }
 
 nav a {
     color: white;
     text-decoration: none;
-    margin: 12px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #c7a5ff;
 }
 
 .hero {
-    padding: 90px 20px;
-    background: linear-gradient(135deg, #25154b, #101020);
+    padding: 85px 20px;
+    background: linear-gradient(135deg, #251448, #101020);
+}
+
+.avatar {
+    font-size: 65px;
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
 }
 
 h1 {
-    font-size: 42px;
+    font-size: clamp(30px, 5vw, 48px);
 }
 
-h1 span {
-    color: #a879ff;
+.neon {
+    color: #b785ff;
+    text-shadow:
+        0 0 10px #914fff,
+        0 0 25px #914fff;
 }
 
 button {
-    background: #8b5cf6;
-    color: white;
+    padding: 13px 25px;
     border: none;
-    border-radius: 10px;
-    padding: 15px 28px;
-    font-size: 16px;
+    border-radius: 12px;
+    background: #8750f7;
+    color: white;
     cursor: pointer;
+    font-size: 15px;
     transition: 0.3s;
 }
 
 button:hover {
-    background: #a879ff;
-    transform: scale(1.05);
+    background: #a675ff;
+    transform: scale(1.07);
+    box-shadow: 0 0 20px #8750f7;
 }
 
 section {
-    padding: 50px 20px;
+    padding: 55px 20px;
+}
+
+section p {
+    max-width: 800px;
+    margin: 20px auto;
+    line-height: 1.7;
 }
 
 .cards {
     display: flex;
     justify-content: center;
     flex-wrap: wrap;
-    gap: 20px;
+    gap: 22px;
+    margin-top: 35px;
 }
 
 .card {
-    background: #202139;
-    padding: 25px;
-    border-radius: 15px;
-    width: 230px;
+    background: #211d38;
+    color: white;
+    padding: 28px;
+    width: 240px;
+    border-radius: 18px;
+    border: 1px solid #49316d;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 0 25px #7545d5;
+    border-color: #a879ff;
+}
+
+.skills {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 25px;
+}
+
+.skill {
+    background: #6535b5;
+    color: white;
+    border-radius: 25px;
+    padding: 12px 22px;
 }
 
 footer {
-    background: #191a30;
-    padding: 20px;
+    background: #171329;
+    color: white;
+    padding: 25px;
+}
+
+body.light .card {
+    background: #e5dbff;
+    color: #201536;
+}
+
+body.light .skill {
+    background: #7545d5;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
 }
 </style>
 </head>
 
 <body>
 
+<div class="stars"></div>
+
 <header>
     <nav>
         <a href="#anasayfa">Ana Sayfa</a>
         <a href="#hakkimda">Hakkımda</a>
-        <a href="#projeler">Projelerim</a>
+        <a href="#projeler">Projeler</a>
+        <a href="#yetenekler">Yetenekler</a>
+        <a href="#iletisim">İletişim</a>
+        <button onclick="temaDegistir()">🌙 Tema</button>
     </nav>
 </header>
 
 <div class="hero" id="anasayfa">
-    <h1>Merhaba, Ben ışık <span>Geleceğin Yazılımcısı!</span> 👋</h1>
-    <p>Kendi web siteme hoş geldin.</p>
-    <button onclick="selamVer()">Bana Merhaba De 🚀</button>
+    <div class="avatar">👨‍💻</div>
+
+    <h1>Merhaba, Ben <span class="neon">Işık!</span></h1>
+
+    <h2>Geleceğin Yazılımcısı 🚀</h2>
+
+    <p>Kod yazıyorum, öğreniyorum ve kendi dünyamı oluşturuyorum.</p>
+
+    <button onclick="selamVer()">Bana Merhaba De 👋</button>
 </div>
 
 <section id="hakkimda">
     <h2>👤 Hakkımda</h2>
-    <p>💻 Yazılım geliştirmeye ve teknolojiye ilgi duyuyorum.
 
-Python ve web geliştirme alanlarında kendimi geliştiriyorum. Amacım yaratıcı fikirlerimi gerçek projelere dönüştürmek ve her geçen gün yeni beceriler kazanmak.</p>
+    <p>
+        Merhaba! Ben Işık. Yazılım geliştirmeye ve teknolojiye
+        ilgi duyuyorum. Python ve web geliştirme alanlarında
+        kendimi geliştiriyorum.
+    </p>
+
+    <p>
+        Amacım yaratıcı fikirlerimi gerçek projelere
+        dönüştürmek ve her geçen gün yeni beceriler kazanmak.
+        Bu site benim yazılım yolculuğumun başlangıcı!
+    </p>
 </section>
 
 <section id="projeler">
     <h2>💻 Projelerim</h2>
 
     <div class="cards">
+
         <div class="card">
-            <h3>🐍 Python</h3>
-            <p>Python öğreniyorum.</p>
+            <h2>🐍</h2>
+            <h3>Python</h3>
+            <p>Python öğreniyorum ve yeni programlar geliştiriyorum.</p>
         </div>
 
         <div class="card">
-            <h3>🌐 Web Tasarım</h3>
-            <p>Kendi web sitelerimi yapıyorum.</p>
+            <h2>🌐</h2>
+            <h3>Web Tasarım</h3>
+            <p>Kendi web sitelerimi tasarlıyorum.</p>
         </div>
 
         <div class="card">
-            <h3>🎮 Oyunlar</h3>
-            <p>Gelecekte oyunlar geliştirmek istiyorum.</p>
+            <h2>🎮</h2>
+            <h3>Oyun Geliştirme</h3>
+            <p>Gelecekte kendi oyunlarımı yapmak istiyorum.</p>
         </div>
+
     </div>
 </section>
 
+<section id="yetenekler">
+    <h2>⚡ Öğrendiğim Teknolojiler</h2>
+
+    <div class="skills">
+        <div class="skill">🐍 Python</div>
+        <div class="skill">🌐 HTML</div>
+        <div class="skill">🎨 CSS</div>
+        <div class="skill">⚡ JavaScript</div>
+    </div>
+
+    <p>Her gün yeni şeyler öğrenmeye devam ediyorum!</p>
+</section>
+
+<section id="iletisim">
+    <h2>📬 İletişim</h2>
+
+    <p>Projelerimi GitHub üzerinden inceleyebilirsin!</p>
+
+    <button onclick="githubAc()">GitHub Profilim 🚀</button>
+</section>
+
 <footer>
-    <p>© 2026 Benim Kişisel Sitem</p>
+    <p>© 2026 Işık | Geleceğin Yazılımcısı 💜</p>
 </footer>
 
 <script>
 function selamVer() {
-    alert("Merhaba! Web siteme hoş geldin! ben ışık can ve site geliştiriyorum! 😎");
+    alert("Merhaba! Işık'ın web sitesine hoş geldin! 🚀");
+}
+
+function temaDegistir() {
+    document.body.classList.toggle("light");
+}
+
+function githubAc() {
+    window.open(
+        "https://github.com/isikcanorhan2011-hub",
+        "_blank",
+        "noopener,noreferrer"
+    );
 }
 </script>
 
